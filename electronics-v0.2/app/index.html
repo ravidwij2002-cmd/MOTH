@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inside MOTH • Electronics studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2eb;color:#133831;font:15px/1.53 system-ui,sans-serif}
+header{background:#102e2d;color:white;padding:16px 0}
+.wrap{width:min(1360px,94%);margin:auto}
+.row,nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+small,header,.over,.dim{font:600 11px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1px}
+header b{letter-spacing:3.5px;font:700 15px monospace}header i{color:#d7b891;font-style:normal}
+.intro{padding:21px 0 17px}
+h1,h2,h3,p{margin:0}h1,h2{font:400 44px/1.14 Georgia,serif;letter-spacing:-1.3px}h2{font-size:31px}h3{font-size:17px}
+p{color:#42635c;margin:8px 0 14px}small,.over{color:#23766a}
+button{color:#234640;cursor:pointer;background:#fffefa;border:1px solid #c8d4cb;border-radius:20px;padding:8px 14px;font:600 13px system-ui}
+button:hover{border-color:#479c88}button.active,button[aria-pressed=true]{color:white;background:#12675b;border-color:#12675b}
+button:disabled{opacity:.55;cursor:default}
+.flex{justify-content:flex-start;gap:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(325px,1fr);background:#fffef9;border-radius:19px;overflow:hidden;border:1px solid #d6ded4}
+.left{min-width:0;display:flex;flex-direction:column;background:#e6ebe4}
+#scene{position:relative;background:radial-gradient(ellipse at 42% 42%,#fafaf5 10%,#e1e9e3 77%);flex:1;min-height:475px;overflow:hidden}
+#scene canvas{position:absolute;inset:0;touch-action:none;width:100%;height:100%;cursor:grab}
+#scene canvas:active{cursor:grabbing}
+#leaders{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;z-index:1}
+#leaders path{stroke:#476d65;fill:none;stroke-width:1}
+#tags button{position:absolute;z-index:2;transform:translateY(-50%);border-radius:8px;padding:6px 9px;font-size:12px;box-shadow:0 2px 6px #26332c0a}
+#tags b{font:600 12px monospace;margin-right:5px}
+.atTop,.atBottom{position:absolute;z-index:3;left:15px;right:15px}
+.atTop{top:14px}.atBottom{bottom:13px;font-size:12px;color:#49635c;pointer-events:none}
+#views button{font-size:12px;padding:6px 11px}
+#controls{padding:13px 20px;background:#dce7df;display:flex;align-items:center;gap:14px;font-size:13px;flex-wrap:wrap}
+input{accent-color:#147565;vertical-align:middle}input[type=range]{cursor:pointer;min-width:80px}
+#spread{flex:1;max-width:330px}
+aside{padding:22px;min-width:0}
+#list{margin:12px 0 19px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#list button{border-radius:8px;padding:8px 2px;font-size:12px}
+#name{margin-bottom:5px}
+#badge{margin-bottom:5px}
+hr{border:none;border-top:1px solid #d8ded6;margin:17px 0}
+.dim{color:#4b6a61;letter-spacing:.3px;font-size:10px}
+.numbers{margin:13px 0 17px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.numbers div{padding:9px 10px;background:#ecf2ea;border-radius:9px}
+.numbers strong{font:600 13px monospace;display:block;margin:4px 0}
+#conn,#place{font-size:14px;margin:6px 0 13px}
+.foot{font-size:12.5px;color:#587068;margin:16px 0 28px}
+#learn,#wires{padding:24px;border:1px solid #c9d5cb;border-radius:18px;background:#fffefa;margin-bottom:18px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#sample{background:#102e2d;color:#eef8ec;border-radius:14px;padding:20px}
+#sample p,#sample small{color:#c1e6d9}
+#eyes{display:flex;justify-content:center;align-items:center;gap:46px;background:#092424;border-radius:40px;width:185px;height:85px;margin:12px auto}
+#eyes i{width:20px;height:38px;border-radius:22px;background:#243f3d}
+#eyes i.on{background:#83ffd0;box-shadow:0 0 17px #9affe883}
+.sliders{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sliders input{width:100%;margin-bottom:15px}
+output{float:right}#readout{font:13px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 8px;text-align:left;border-bottom:1px solid #d9e3d6}
+#hint{font-size:13px;background:#f7ecd9;padding:12px;border-radius:10px}
+footer{padding:12px 0 25px;color:#53716a}
+[hidden]{display:none!important}
+@media(max-width:930px){.grid,.cols{grid-template-columns:1fr}#scene{min-height:500px}h1{font-size:35px}}
+@media(max-width:590px){.wrap{width:96%}header{padding:12px 5px}header b{font-size:11px}header span{font-size:9px}.intro{padding:16px 4px}aside,#learn,#wires{padding:16px}nav button{font-size:12px;padding:8px 11px}#scene{min-height:410px}#tags span{display:none}#tags b{margin:0}#tags button{padding:6px 8px}.atBottom{font-size:11px}.atTop{left:6px;right:6px}#views button{font-size:11px;padding:7px 8px}#controls{gap:6px;padding:12px}#controls label{font-size:12px}#spread{min-width:60px}table{font-size:12px}td,th{padding:8px 4px}.numbers strong{font-size:12px}.foot{padding:0 5px}.sliders{grid-template-columns:1fr}.cols h2{font-size:27px}}
+</style></head>
+<body><header><div class="wrap row"><b>✦ &nbsp; P E T R O N E</b><span>COMPANION LAB &nbsp; / &nbsp; <i>REV 0.2</i></span></div></header>
+<main class="wrap">
+<div class="row intro"><h1>Inside MOTH</h1><nav><button data-tab="model" class="active">01 &nbsp; 3D assembly</button><button data-tab="wires">02 &nbsp; Wiring</button><button data-tab="learn">03 &nbsp; Teach MOTH</button></nav></div>
+<div id="model">
+<div class="grid"><div class="left">
+<div id="scene"><svg id="leaders"></svg><div id="tags"></div>
+<div class="row atTop"><div class="flex" id="views"><button>Orbit</button><button>Front</button><button>Side</button><button>Below</button><button>Exterior</button></div><button id="reset">Reset</button></div>
+<div class="row atBottom"><span>Drag to rotate · Scroll or pinch to zoom</span><span id="scaleLabel">mm</span></div></div>
+<div id="controls"><label for="spread">Packed</label><input id="spread" aria-label="Explode components" type="range" min="0" max="100" value="65"><label for="spread">Exploded</label><label><input type="checkbox" checked id="labels"> Labels</label><label><input type="checkbox" id="zones"> Rays</label><label><input type="checkbox" id="boxes"> Boxes</label></div>
+</div>
+<aside><div class="over">Select a component</div><div id="list"></div>
+<div class="over" id="badge"></div><h2 id="name"></h2><p id="desc"></p>
+<div class="numbers"><div><div class="dim">Center · X Y Z (mm)</div><strong id="center"></strong></div><div><div class="dim">Size · X Y Z (mm)</div><strong id="dims"></strong></div></div>
+<small>Placement</small><p id="place"></p><small>Electrical connection</small><p id="conn"></p>
+</aside></div>
+<div class="foot">Front view · Origin at shell center · +X right, +Y rear, +Z up. Proposed body 59.84 × 51.04 × 74.80 mm. Numbers refer to packed boxes. Interior details and optical rays are illustrative. J1–J3 reserve space only.</div></div>
+<section id="wires" hidden>
+<small>Board-level connections &nbsp; / &nbsp; native USB</small><h2>One bus, three sensors</h2>
+<p>Power U1 through USB. Connect both range boards only after testing the motion sensor. The camera mates on the Sense expansion board. It has a separate camera interface.</p>
+<table><thead><tr><th>XIAO pin</th><th>Connect to</th><th>Function</th></tr></thead><tbody>
+<tr><td>3V3</td><td>U2, U3 and U4 VIN</td><td>Power for the specified breakouts</td></tr>
+<tr><td>GND</td><td>All GND and both LED cathodes</td><td>Common return</td></tr>
+<tr><td>D4 / GPIO5</td><td>U2, U3 and U4 SDA</td><td>Shared data</td></tr>
+<tr><td>D5 / GPIO6</td><td>U2, U3 and U4 SCL</td><td>Shared clock</td></tr>
+<tr><td>D0 / GPIO1</td><td>U3 XSHUT</td><td>Front unit → 0x30</td></tr>
+<tr><td>D1 / GPIO2</td><td>U4 XSHUT</td><td>Down unit → 0x31</td></tr>
+<tr><td>D3 / GPIO4</td><td>R1 560 Ω → D1 LED anode</td><td>Viewer’s left</td></tr>
+<tr><td>D7 / GPIO44</td><td>R2 560 Ω → D2 LED anode</td><td>Viewer’s right · no UART here</td></tr>
+</tbody></table>
+<p id="hint">Both VL53L1X units start at 0x29. Hold both low, release the front first and give it a new address, then release the lower unit. The firmware does this each boot. Release XSHUT to high impedance, never drive it high. Leave the Pololu GPIO1 interrupt pin open.</p>
+<p>The microcontroller reads the IMU and optional ranges, calculates a pose and sends two output bits to the LEDs. The light patterns give desk feedback only. This circuit has no battery or motor output.</p>
+</section>
+<section id="learn" hidden>
+<div class="cols"><div>
+<small>Supervised learning &nbsp; / &nbsp; four poses</small><h2>Teach MOTH a tilt</h2>
+<p>Start with the preset examples. Move the sliders to reproduce a pose, or teach your own. The classifier learns the direction of gravity for each pose and rejects unfamiliar angles.</p>
+<div class="flex"><button id="sim" class="active">Simulator</button><button id="usb">Connect USB</button></div>
+<p id="usbmsg">Simulated IMU · no device required</p>
+<div id="demo">
+<div class="sliders"><label>X tilt <output id="vx"></output><input type="range" id="tx" min="-23" max="23" value="-16"></label><label>Y tilt <output id="vy"></output><input type="range" id="ty" min="-23" max="23" value="0"></label></div>
+<div class="flex"><button id="example">Restore examples</button><button id="flat">Level</button></div></div>
+<hr><h3>Save the current pose</h3>
+<p>Choose one label per pose. Try level, 16° left, 16° right and a 16° nod. Use distinct angles under 25°. On the board, hold each position still for about one second.</p>
+<div class="flex" id="teach"><button>Rest</button><button>Left wink</button><button>Right wink</button><button>Both eyes</button><button>Clear</button></div>
+</div><div id="sample"><small id="live">Simulated eye output</small><div id="eyes"><i></i><i></i></div><h2 id="result"></h2><p id="readout"></p><hr>
+<h3>How the decision works</h3><p>The board averages eight steady, normalized acceleration readings per label. It chooses the nearest learned direction within about 6.3°. The simulator uses one ideal direction per label. All four are required. The model stays in memory until cleared or reset.</p>
+<p>In USB mode, the LEDs follow a learned cue only during IDLE. A close object, tilt, motion, bad reading or camera response has priority. The camera uses a fixed color rule and cannot identify people.</p></div></div>
+</section>
+<footer><small>Ravi Dwij &nbsp; / &nbsp; Desk electronics study &nbsp; • &nbsp; No flight control</small></footer>
+</main><script>/*BUNDLE*/</script></body></html>
