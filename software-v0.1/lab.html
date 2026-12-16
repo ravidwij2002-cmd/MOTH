@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PETRONE / MOTH • Companion bench</title>
+<link rel="stylesheet" href="bench.css"></head>
+<body>
+<header><div class="wrap row"><strong class="logo">✦ &nbsp; P E T R O N E</strong><span>COMPANION LAB &nbsp; / &nbsp; 0.1</span></div></header>
+<main class="wrap">
+<div class="row lead"><div><small>MOTH &nbsp; / &nbsp; DESK PROTOTYPE</small><h1>Meet your Moth</h1></div>
+<nav aria-label="Input source"><button id="manual" class="selected">Simulator</button><button id="demo">Sample replay</button><button id="usb">Connect USB</button></nav></div>
+<div class="grid">
+<section class="stage">
+<div class="row"><small id="source">SIMULATED INPUTS</small><button id="reset">Reset</button></div>
+<svg id="face" viewBox="0 0 580 280" role="img" aria-label="Moth with expressive eyes and translucent wings">
+<defs>
+<linearGradient id="film" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#f6c995"/><stop offset=".25" stop-color="#eff9ea"/><stop offset=".48" stop-color="#a7e4db"/><stop offset=".68" stop-color="#efd6d2"/><stop offset="1" stop-color="#c1bba4"/></linearGradient>
+<radialGradient id="shell" cx=".35" cy=".2" r=".8"><stop stop-color="#fffff8"/><stop offset=".66" stop-color="#f2e4cd"/><stop offset="1" stop-color="#c6a889"/></radialGradient>
+<linearGradient id="shield" x2=".3" y2="1"><stop stop-color="#53736c"/><stop offset=".5" stop-color="#112c29"/><stop offset="1" stop-color="#0b1c19"/></linearGradient>
+<g id="wing">
+<path d="M244 113Q131 35 46 36C-9 37 38 106 88 146S180 202 211 155L244 113Z" fill="url(#film)" stroke="#837f6a" stroke-width="2"/>
+<path d="M244 113C166 71 80 46 32 41M241 117Q129 84 54 111M236 117Q115 103 87 144M233 120Q160 120 135 175M224 124Q190 141 180 177M145 73L79 95L45 63M116 117L110 94M153 125L132 116" fill="none" stroke="#877a64" opacity=".58"/>
+<path d="M244 113Q131 35 46 36" stroke="#8c806e" stroke-width="4" fill="none"/>
+</g></defs>
+<ellipse cx="290" cy="251" rx="77" ry="7" fill="#193c37" opacity=".09"/>
+<g id="body">
+<use href="#wing"/><use href="#wing" transform="translate(580) scale(-1 1)"/>
+<path d="M263 230v12h10M317 230v12h-10" stroke="#735d47" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M290 68C210 68 202 235 290 235S370 68 290 68Z" fill="url(#shell)" stroke="#b09b80"/>
+<path d="M233 175Q290 196 347 175" fill="none" stroke="#b29a7d"/>
+<rect x="239" y="99" width="102" height="70" rx="33" fill="url(#shield)" stroke="#b69980" stroke-width="3"/>
+<path d="M252 117Q263 104 287 106" stroke="#fff" opacity=".32" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g id="eyes" fill="#96ffd5"><ellipse cx="270" cy="135" rx="7" ry="13"/><ellipse cx="310" cy="135" rx="7" ry="13"/></g>
+<circle cx="290" cy="85" r="5" fill="#294443"/><circle cx="289" cy="84" r="1.5" fill="white"/>
+<circle id="lamp" cx="346" cy="144" r="4" fill="#fe904c"/>
+<g fill="#816e58"><circle cx="284" cy="207" r="1.7"/><circle cx="290" cy="207" r="1.7"/><circle cx="296" cy="207" r="1.7"/></g>
+</g></svg>
+<div class="state" aria-live="polite"><h2 id="mode"></h2><p id="why"></p></div>
+<div class="bottom">
+<div class="row"><small>RECENT EXPRESSIONS</small><span id="clock"></span></div><div id="events"></div>
+</div></section>
+<section>
+<div id="sim"><div class="row"><h3>Try a response</h3></div><div id="presets"></div>
+<div id="inputs"></div>
+<div class="cams"><div class="row"><button id="cam">Use webcam</button><button id="stop" disabled>Stop camera</button></div>
+<video hidden muted playsinline></video><canvas width="160" height="120" hidden></canvas><p id="status">Manual target. Webcam runs locally without audio or recording.</p></div></div>
+<div id="device" hidden><div class="row"><h3>Sensor stream</h3><button id="disconnect">Exit</button></div>
+<p id="connection"></p><div id="metrics"></div><small>LAST SERIAL PACKET</small><pre id="packet"></pre>
+<p class="fine">A dash means no reading. Tilt assumes a stationary board with Z up. Only telemetry enters this view.</p></div>
+</section></div>
+<div class="row note"><span>Desk only · No motor commands · All thresholds are experimental</span><span>Left and right follow the camera image</span></div>
+<section class="guide"><small>INSIDE THE SHELL &nbsp; / &nbsp; PROPOSED LOCATIONS</small><h2>Explore the sensors</h2>
+<div class="map"><div class="diagram">
+<svg viewBox="0 0 360 260" role="img" aria-label="Layout sketch of Moth seen from the front">
+<path d="M136 96Q-36 -30 20 60T124 139M224 96Q396 -30 340 60T236 139" fill="#e2ece4" stroke="#81ab9a"/>
+<rect x="121" y="45" width="118" height="188" rx="59" stroke="#bfac8a" fill="#f3e7d0"/>
+<rect x="135" y="77" width="90" height="56" rx="26" fill="#183839"/>
+<path d="M180 54V8M220 107H316M180 210V256M130 94H46M169 157H50M207 186H312" stroke="#619e93" stroke-dasharray="3 3" fill="none"/>
+</svg><div id="pins"></div></div><div><div id="parts"></div><h3 id="partTitle"></h3><p id="partText"></p><small id="partStatus"></small></div></div></section>
+<footer>Ravi Dwij &nbsp; / &nbsp; PETRONE MOTH &nbsp; · &nbsp; Engineering study 01</footer>
+</main><script src="core.js"></script><script src="serial.js"></script><script src="bench.js"></script></body></html>

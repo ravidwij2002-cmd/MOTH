@@ -1,0 +1,403 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PETRONE / MOTH • Companion bench</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#143735;--teal:#086756;--line:#d6e0d9}
+body{margin:0;color:var(--ink);background:#f5f4ed;font:15px/1.5 system-ui,sans-serif}
+.wrap{width:min(1120px,93%);margin:auto}
+.row,nav,#presets,#parts{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+nav,#presets,#parts{justify-content:flex-start}
+header{background:#123432;color:#faf8ec;padding:16px 0}
+small,header,#clock,#events{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1px}
+.logo{font-size:14px}small,#clock{color:var(--teal)}
+.lead{padding:27px 0 20px}
+h1,h2{font:normal clamp(32px,4vw,48px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:4px 0}
+h2{font-size:34px}h3{margin:0 0 10px;font-size:19px;font-weight:600}
+p{margin:6px 0 12px;color:#405f59}
+button{color:var(--ink);background:white;border:1px solid #b7ccc2;border-radius:26px;padding:9px 15px;font:600 13px system-ui;cursor:pointer}
+button:hover{border-color:var(--teal);background:#ecf6ed}
+button.selected{background:var(--teal);border-color:var(--teal);color:white}
+button:disabled{opacity:.55;cursor:default}
+.grid,.map{display:grid;grid-template-columns:1.28fr 1fr;gap:16px}
+section{padding:24px;background:#fffefa;border:1px solid var(--line);border-radius:20px;min-width:0}
+.stage{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 36%,#fffef2,#e3ede6 73%)}
+#face{width:100%;margin:auto 0;overflow:visible}
+#body,#eyes{transition:transform .24s}
+.state{text-align:center;min-height:110px}
+.state h2{font-size:34px}
+.bottom{border-top:1px solid #c5d6cd;padding-top:16px;margin-top:auto}
+#events{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;letter-spacing:0}
+#events span{background:#fff9;padding:5px 9px;border-radius:5px}
+#events span:first-child{background:var(--ink);color:#fff}
+#presets button,#parts button{font-size:12px;padding:7px 12px}
+#inputs{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:14px;margin:17px 0}
+label{display:block;font-weight:500;font-size:13px}
+label.wide{grid-column:span 2}
+output{float:right;color:var(--teal);font:600 13px monospace;line-height:20px}
+input{accent-color:var(--teal);vertical-align:middle}
+input[type=range]{width:100%;margin:7px 0 0;display:block;cursor:pointer}
+.cams{padding-top:14px;border-top:1px solid var(--line)}
+#status,.fine,.note,footer{font-size:13px;color:#4b6a65}
+#status{margin-bottom:0}canvas{margin:10px auto 0;border-radius:8px;width:160px}canvas:not([hidden]){display:block}
+.note{padding:14px 3px 22px}
+.map{grid-template-columns:1fr 1.15fr;align-items:center;margin-top:16px}
+.diagram{position:relative;width:min(380px,100%);margin:auto}
+.diagram svg{display:block;width:100%}
+#pins button{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;box-shadow:0 2px 6px #0001}
+#parts{margin-bottom:20px}.guide p{max-width:52ch}
+#metrics .row{padding:9px 0;border-bottom:1px solid var(--line)}
+#metrics{margin-bottom:18px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#ebf2ed;border-radius:8px;padding:12px}
+footer{padding:24px 0 42px}
+@media(max-width:800px){.grid,.map{grid-template-columns:1fr}.stage{min-height:365px}#face{max-height:245px}section{padding:18px}.lead{gap:15px}.state{min-height:95px}}
+@media(max-width:470px){header span{font-size:9px}button{padding:8px 10px;font-size:12px}#inputs{column-gap:10px}label,output{font-size:12px}.wrap{width:94%}#face{margin:12px 0}}
+</style></head>
+<body>
+<header><div class="wrap row"><strong class="logo">✦ &nbsp; P E T R O N E</strong><span>COMPANION LAB &nbsp; / &nbsp; 0.1</span></div></header>
+<main class="wrap">
+<div class="row lead"><div><small>MOTH &nbsp; / &nbsp; DESK PROTOTYPE</small><h1>Meet your Moth</h1></div>
+<nav aria-label="Input source"><button id="manual" class="selected">Simulator</button><button id="demo">Sample replay</button><button id="usb">Connect USB</button></nav></div>
+<div class="grid">
+<section class="stage">
+<div class="row"><small id="source">SIMULATED INPUTS</small><button id="reset">Reset</button></div>
+<svg id="face" viewBox="0 0 580 280" role="img" aria-label="Moth with expressive eyes and translucent wings">
+<defs>
+<linearGradient id="film" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#f6c995"/><stop offset=".25" stop-color="#eff9ea"/><stop offset=".48" stop-color="#a7e4db"/><stop offset=".68" stop-color="#efd6d2"/><stop offset="1" stop-color="#c1bba4"/></linearGradient>
+<radialGradient id="shell" cx=".35" cy=".2" r=".8"><stop stop-color="#fffff8"/><stop offset=".66" stop-color="#f2e4cd"/><stop offset="1" stop-color="#c6a889"/></radialGradient>
+<linearGradient id="shield" x2=".3" y2="1"><stop stop-color="#53736c"/><stop offset=".5" stop-color="#112c29"/><stop offset="1" stop-color="#0b1c19"/></linearGradient>
+<g id="wing">
+<path d="M244 113Q131 35 46 36C-9 37 38 106 88 146S180 202 211 155L244 113Z" fill="url(#film)" stroke="#837f6a" stroke-width="2"/>
+<path d="M244 113C166 71 80 46 32 41M241 117Q129 84 54 111M236 117Q115 103 87 144M233 120Q160 120 135 175M224 124Q190 141 180 177M145 73L79 95L45 63M116 117L110 94M153 125L132 116" fill="none" stroke="#877a64" opacity=".58"/>
+<path d="M244 113Q131 35 46 36" stroke="#8c806e" stroke-width="4" fill="none"/>
+</g></defs>
+<ellipse cx="290" cy="251" rx="77" ry="7" fill="#193c37" opacity=".09"/>
+<g id="body">
+<use href="#wing"/><use href="#wing" transform="translate(580) scale(-1 1)"/>
+<path d="M263 230v12h10M317 230v12h-10" stroke="#735d47" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M290 68C210 68 202 235 290 235S370 68 290 68Z" fill="url(#shell)" stroke="#b09b80"/>
+<path d="M233 175Q290 196 347 175" fill="none" stroke="#b29a7d"/>
+<rect x="239" y="99" width="102" height="70" rx="33" fill="url(#shield)" stroke="#b69980" stroke-width="3"/>
+<path d="M252 117Q263 104 287 106" stroke="#fff" opacity=".32" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g id="eyes" fill="#96ffd5"><ellipse cx="270" cy="135" rx="7" ry="13"/><ellipse cx="310" cy="135" rx="7" ry="13"/></g>
+<circle cx="290" cy="85" r="5" fill="#294443"/><circle cx="289" cy="84" r="1.5" fill="white"/>
+<circle id="lamp" cx="346" cy="144" r="4" fill="#fe904c"/>
+<g fill="#816e58"><circle cx="284" cy="207" r="1.7"/><circle cx="290" cy="207" r="1.7"/><circle cx="296" cy="207" r="1.7"/></g>
+</g></svg>
+<div class="state" aria-live="polite"><h2 id="mode"></h2><p id="why"></p></div>
+<div class="bottom">
+<div class="row"><small>RECENT EXPRESSIONS</small><span id="clock"></span></div><div id="events"></div>
+</div></section>
+<section>
+<div id="sim"><div class="row"><h3>Try a response</h3></div><div id="presets"></div>
+<div id="inputs"></div>
+<div class="cams"><div class="row"><button id="cam">Use webcam</button><button id="stop" disabled>Stop camera</button></div>
+<video hidden muted playsinline></video><canvas width="160" height="120" hidden></canvas><p id="status">Manual target. Webcam runs locally without audio or recording.</p></div></div>
+<div id="device" hidden><div class="row"><h3>Sensor stream</h3><button id="disconnect">Exit</button></div>
+<p id="connection"></p><div id="metrics"></div><small>LAST SERIAL PACKET</small><pre id="packet"></pre>
+<p class="fine">A dash means no reading. Tilt assumes a stationary board with Z up. Only telemetry enters this view.</p></div>
+</section></div>
+<div class="row note"><span>Desk only · No motor commands · All thresholds are experimental</span><span>Left and right follow the camera image</span></div>
+<section class="guide"><small>INSIDE THE SHELL &nbsp; / &nbsp; PROPOSED LOCATIONS</small><h2>Explore the sensors</h2>
+<div class="map"><div class="diagram">
+<svg viewBox="0 0 360 260" role="img" aria-label="Layout sketch of Moth seen from the front">
+<path d="M136 96Q-36 -30 20 60T124 139M224 96Q396 -30 340 60T236 139" fill="#e2ece4" stroke="#81ab9a"/>
+<rect x="121" y="45" width="118" height="188" rx="59" stroke="#bfac8a" fill="#f3e7d0"/>
+<rect x="135" y="77" width="90" height="56" rx="26" fill="#183839"/>
+<path d="M180 54V8M220 107H316M180 210V256M130 94H46M169 157H50M207 186H312" stroke="#619e93" stroke-dasharray="3 3" fill="none"/>
+</svg><div id="pins"></div></div><div><div id="parts"></div><h3 id="partTitle"></h3><p id="partText"></p><small id="partStatus"></small></div></div></section>
+<footer>Ravi Dwij &nbsp; / &nbsp; PETRONE MOTH &nbsp; · &nbsp; Engineering study 01</footer>
+</main><script>// Inputs are engineering units. Outputs describe intent only.
+function observe(pixels,w,h){
+  let sum=0,count=0
+  for(let i=0;i<w*h;i++){
+    const [r,g,b]=pixels.subarray(i*4,i*4+3)
+    if(r>135 && r>1.65*g && r>1.65*b){sum+=i%w;count++}
+  }
+  if(count<w*h*.015)return null
+  return sum/count/(w-1)*2-1
+}
+function decide(s){
+  const result=(mode,why)=>({mode,why})
+  const valid=(x,a,b)=>Number.isFinite(x)&&x>=a&&x<=b
+  if(!s || !valid(s.ageMs,0,200)||!valid(s.charge,0,100)||
+     !valid(s.frontCm,0,400)||!valid(s.downCm,0,400)||
+     !valid(s.tiltDeg,-180,180)||!valid(s.rpm,0,100000)||
+     typeof s.flowOK!=='boolean'||typeof s.link!=='boolean')
+    return result('FAULT','Invalid or stale sensor data')
+  if(!s.link)return result('PAUSE','Operator link lost')
+  if(s.charge<=20)return result('REST','Low battery estimate')
+  if(s.rpm>0)return result('PAUSE','Bench interaction requires a stationary crank')
+  if(Math.abs(s.tiltDeg)>25)return result('PAUSE','Body tilted')
+  if(s.downCm>10)return result('PAUSE','Check support under body')
+  if(s.frontCm<30)return result('BLINK','Something is close')
+  if(!s.flowOK)return result('PAUSE','Floor texture unreliable')
+  if(!valid(s.target,-1,1))return result('IDLE','Show a red card')
+  if(Math.abs(s.target)<.2)return result('GREET','Red centered')
+  return result(s.target<0?'LOOK LEFT':'LOOK RIGHT','Red detected in camera coordinates')
+}
+if(typeof module!=='undefined')module.exports={observe,decide}
+</script><script>// One complete line per device sample. Optional fields stay absent in USB mode.
+const petLabels={
+  FAULT:'Sensor unavailable or invalid. Check wiring, range status and settings.',
+  MOVING:'Hold the IMU still before interpreting tilt.',
+  TILT:'The board is more than 25° from upright.',
+  RAISED:'The downward sensor reads over 100 mm.',
+  BLINK:'The front sensor sees a return within 300 mm.',
+  IDLE:'Level and still. No red target reported.',
+  GREET:'The red target is near the center.',
+  LEFT:'Red appears on the left of the image.',
+  RIGHT:'Red appears on the right of the image.'
+}
+function parsePacket(line,previous){
+  const x=JSON.parse(line)
+  const mm=n=>n===null||n==='err'||(Number.isInteger(n)&&n>=1&&n<=4000)
+  if(!x||x.v!==1||!Number.isInteger(x.t)||x.t<0||x.t>4294967295||
+    !(x.imu===null || (Array.isArray(x.imu)&&x.imu.length===6 &&
+      x.imu.every((v,i)=>Number.isFinite(v)&&Math.abs(v)<(i<3?2.1:300))))||
+    !mm(x.front)||!mm(x.down)||!(x.card===null||x.card==='err'||x.card==='none'||
+      (Number.isFinite(x.card)&&Math.abs(x.card)<=1))||
+    typeof x.pet!=='string'|| !Object.hasOwn(petLabels,x.pet))throw Error('Invalid packet')
+  if(previous!==undefined && ((x.t-previous)>>>0)>=2147483648)throw Error('Clock reversed. Reconnect USB.')
+  if(previous===x.t)throw Error('Duplicate timestamp')
+  if(x.imu===null || [x.front,x.down,x.card].includes('err'))x.pet='FAULT'
+  return x
+}
+function lineReceiver(accept,reject){
+  let pending='',discard=false
+  return chunk=>{
+    for(const c of chunk){
+      if(c==='\n'){
+        if(!discard && pending.trim())accept(pending.trim())
+        pending='';discard=false
+      }else if(!discard){
+        if(pending.length>=512){pending='';discard=true;reject('Oversized serial line')}
+        else pending+=c
+      }
+    }
+  }
+}
+function sensorStats(p){
+  if(!p?.imu)return {tilt:null,spin:null,g:null}
+  const [x,y,z,a,b,c]=p.imu
+  return {tilt:Math.atan2(Math.hypot(x,y),z)*180/Math.PI,spin:Math.hypot(a,b,c),g:Math.hypot(x,y,z)}
+}
+// Synthetic script. Values and device expressions are examples, not measurements.
+const scenes=[
+  ['IDLE',[0,0,1,0,0,0],700,65,'none'],
+  ['LEFT',[0,0,1,0,0,0],650,64,-.67],
+  ['GREET',[0,0,1,0,0,0],600,65,.04],
+  ['RIGHT',[0,0,1,0,0,0],540,65,.71],
+  ['BLINK',[0,0,1,0,0,0],185,65,.71],
+  ['MOVING',[.1,0,.98,0,62,0],620,65,'none'],
+  ['TILT',[.6,0,.8,0,0,0],620,81,'none'],
+  ['RAISED',[0,0,1,0,0,0],625,245,'none'],
+  ['FAULT',null,625,65,'none'],
+  ['GREET',[0,0,1,0,0,0],625,65,0]
+]
+function sampleAt(i){
+ const [pet,imu,front,down,card]=scenes[Math.floor(i/15)%scenes.length]
+ return {v:1,t:(i*100)>>>0,imu,front,down,card,pet}
+}
+if(typeof module!=='undefined')module.exports={parsePacket,lineReceiver,sensorStats,sampleAt}
+</script><script>'use strict'
+const $=id=>document.getElementById(id)
+const video=document.querySelector('video'),canvas=document.querySelector('canvas')
+const ctx=canvas.getContext('2d',{willReadFrequently:true})
+const fields=[
+ ['target','Red position (%)',-100,100,0],['frontCm','Front (cm)',0,200,75],
+ ['downCm','Below (cm)',0,100,6],['tiltDeg','Tilt (°)',-90,90,0],
+ ['charge','Charge (%)',0,100,80],['rpm','Crank (rpm)',0,2000,0],
+ ['ageMs','Oldest sample (ms)',0,500,10],['seen','Manual card visible'],
+ ['flowOK','Floor texture OK'],['link','Operator link OK']
+]
+for(const [id,title,a,b,d] of fields){
+  const item=a===undefined?'<input type=checkbox checked id="'+id+'"> '+title:
+   title+'<output id="'+id+'out"></output><input type=range id="'+id+'" min="'+a+'" max="'+b+'" value="'+d+'">'
+  $('inputs').insertAdjacentHTML('beforeend','<label class="'+(id==='target'?'wide':'')+'">'+item+'</label>')
+}
+let kind='manual',historyList=[],camToken=0,usbToken=0,reader=null,port=null
+let last,arrival,error,playIndex=0,screenMode=''
+function stopCamera(){
+  camToken++
+  video.srcObject?.getTracks().forEach(t=>t.stop())
+  video.srcObject=null;canvas.hidden=true;ctx.clearRect(0,0,160,120)
+  $('stop').disabled=true;$('cam').disabled=false
+  $('status').textContent='Manual target. Webcam runs locally without audio or recording.'
+  $('target').disabled=$('seen').disabled=false
+  $('source').textContent='SIMULATED INPUTS'
+}
+$('cam').onclick=async()=>{
+  stopCamera()
+  const n=camToken
+  $('stop').disabled=false;$('cam').disabled=true
+  $('status').textContent='Waiting for camera permission…'
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false})
+    if(n!==camToken){stream.getTracks().forEach(t=>t.stop());return}
+    video.srcObject=stream
+    await video.play()
+    if(n!==camToken)return
+    canvas.hidden=false;$('target').disabled=$('seen').disabled=true
+    $('status').textContent='Local webcam · Show one red card against a plain background.'
+    $('source').textContent='WEBCAM + SIMULATED SENSORS'
+  }catch{
+    if(n===camToken){stopCamera();$('status').textContent='Camera unavailable. Using manual input. Check permission or use localhost.'}
+  }
+}
+$('stop').onclick=stopCamera
+function resetInputs(values={}){
+  for(const [id,,,,d] of fields){
+    if(d===undefined)$(id).checked=values[id]??true
+    else $(id).value=values[id]??d
+  }
+}
+for(const [label,values] of Object.entries({'Look left':{target:-65},'Near hand':{frontCm:17},'Low charge':{charge:12},'Stale data':{ageMs:340}})){
+  const b=document.createElement('button');b.textContent=label
+  b.onclick=()=>{stopCamera();resetInputs(values);render()}
+  $('presets').append(b)
+}
+function simulated(){
+  const s={}
+  for(const [id,,a] of fields){
+    if(a===undefined)s[id]=$(id).checked
+    else $(id+'out').value=s[id]=Number($(id).value)
+  }
+  s.target=s.seen?s.target/100:null
+  if(video.srcObject){
+    s.target=null
+    if(video.readyState>=2 && video.srcObject.active){
+      ctx.drawImage(video,0,0,160,120)
+      s.target=observe(ctx.getImageData(0,0,160,120).data,160,120)
+    }else $('status').textContent='Camera feed interrupted. Stop and restart the camera.'
+    $('targetout').value=s.target===null?'—':Math.round(100*s.target)
+  }
+  $('clock').textContent='SIM · '+s.ageMs+' ms'
+  return decide(s)
+}
+function show(mode,why){
+  if(mode!==screenMode){
+    historyList.unshift(mode);historyList=historyList.slice(0,4)
+    $('events').replaceChildren(...historyList.map(m=>{
+      const tag=document.createElement('span');tag.textContent=m;return tag
+    }))
+    screenMode=mode
+    $('mode').textContent=mode
+    const dx=mode.endsWith('LEFT')?-10:mode.endsWith('RIGHT')?10:0
+    const sy=['REST','BLINK','FAULT'].includes(mode)?.12:1
+    $('eyes').setAttribute('transform','translate('+dx+' 135) scale(1 '+sy+') translate(0 -135)')
+    $('body').setAttribute('transform','rotate('+(mode==='TILT'?10:dx*.45)+' 290 150)')
+    $('lamp').setAttribute('fill',mode==='FAULT'?'#d43421':'#f69342')
+  }
+  if($('why').textContent!==why)$('why').textContent=why
+}
+function receive(line){
+  try{
+    last=parsePacket(line,last?.t);arrival=performance.now();error=''
+    $('packet').textContent=line
+  }catch(e){error=e instanceof SyntaxError?'Malformed serial data':e.message}
+}
+function deviceView(){
+  const age=last?Math.round(performance.now()-arrival):null
+  const stale=age!==null && age>450
+  const {tilt,spin,g}=sensorStats(last)
+  const val=(n,u,d=0)=>Number.isFinite(n)?n.toFixed(d)+' '+u:n==='err'?'Error':'—'
+  const metrics=[
+    ['Static tilt',val(tilt,'°',1)],['Acceleration',val(g,'g',2)],
+    ['Angular speed',val(spin,'°/s',1)],['Front',val(last?.front,'mm')],
+    ['Below',val(last?.down,'mm')],['Red position',last?.card==='none'?'No red':val(last?.card,'',2)]]
+  $('metrics').replaceChildren(...metrics.map(([label,value])=>{
+    const row=document.createElement('div'),num=document.createElement('b')
+    row.className='row';row.textContent=label;num.textContent=value;row.append(num);return row
+  }))
+  $('clock').textContent=age===null?'WAITING':age+' ms since receipt'
+  $('connection').textContent=kind==='demo'?'Synthetic loop · 15 seconds · No hardware':
+    error|| (stale?'Stream paused. Last readings shown.':last?'USB · Last received readings':'Select a port and wait for MOTH data.')
+  if(error||stale)return show('FAULT',error||'No fresh USB packet for over 450 ms.')
+  if(!last)return show('WAITING','Waiting for the first device packet.')
+  show(last.pet,petLabels[last.pet])
+}
+function render(){
+  if(kind==='manual'){const r=simulated();show(r.mode,r.why)}
+  else deviceView()
+}
+function switchTo(next){
+  usbToken++
+  if(reader)reader.cancel().catch(()=>{})
+  stopCamera()
+  kind=next;last=undefined;error='';historyList=[];screenMode='';playIndex=0
+  $('packet').textContent='—'
+  $('source').textContent={manual:'SIMULATED INPUTS',demo:'SYNTHETIC REPLAY',usb:'USB · BOARD ONLY'}[kind]
+  for(const id of ['manual','usb','demo']){
+    $(id).classList.toggle('selected',kind===id)
+    $(id).setAttribute('aria-pressed',String(kind===id))
+  }
+  $('sim').hidden=kind!=='manual';$('device').hidden=kind==='manual'
+  $('reset').hidden=kind!=='manual'
+  if(kind==='demo')receive(JSON.stringify(sampleAt(playIndex++)))
+  render()
+}
+$('usb').onclick=async()=>{
+  if(port){error='Close the current USB connection first.';render();return}
+  switchTo('usb')
+  const ticket=usbToken
+  let chosen,stream
+  try{
+    if(!navigator.serial)throw Error('Use desktop Chrome or Edge on localhost for Web Serial.')
+    chosen=await navigator.serial.requestPort()
+    if(ticket!==usbToken)return
+    port=chosen
+    await chosen.open({baudRate:115200})
+    if(ticket!==usbToken)return
+    reader=stream=chosen.readable.getReader()
+    const decoder=new TextDecoder()
+    const feed=lineReceiver(receive,msg=>{error=msg})
+    while(ticket===usbToken){
+      const {value,done}=await stream.read()
+      if(done||ticket!==usbToken)break
+      feed(decoder.decode(value,{stream:true}))
+    }
+    if(ticket===usbToken)error='USB stream closed. Reconnect to continue.'
+  }catch(e){
+    if(ticket===usbToken)error=e.name==='NotFoundError'?'No port selected. Connect again or exit.':'USB · '+e.message
+  }finally{
+    if(stream){stream.releaseLock();if(reader===stream)reader=null}
+    if(chosen && port===chosen){
+      try{await chosen.close()}catch{}
+      port=null
+    }
+  }
+}
+$('demo').onclick=()=>switchTo('demo')
+$('manual').onclick=$('disconnect').onclick=()=>switchTo('manual')
+$('reset').onclick=()=>{resetInputs();switchTo('manual')}
+window.addEventListener('pagehide',()=>switchTo('manual'))
+setInterval(()=>{
+  if(kind==='demo')receive(JSON.stringify(sampleAt(playIndex++)))
+  render()
+},100)
+const parts=[
+  ['Vision',180,55,'Color camera · forehead','Use a laptop webcam first. Later, the XIAO Sense camera can find a red card locally. It reports a horizontal coordinate and has no depth measurement.','Optional firmware feature'],
+  ['Front',221,105,'Front range · visor edge','One VL53L1X measures a narrow forward region. Give it a clear optical opening. Check for reflections from the shell and wings. A single reading cannot cover an entire room.','Optional pair · D0 shutdown'],
+  ['IMU',167,154,'Motion · rigid central frame','Mount the LSM6DSOX flat with Z pointing up. It measures acceleration and rotation. Tilt from gravity only makes sense while the body is nearly still.','First physical test · I²C'],
+  ['Below',180,216,'Down range · belly','A second VL53L1X looks down through a separate aperture. Test on a stand over a flat surface. A later PMW3901 can sense floor motion if the texture and lighting are suitable.','Range pair · D1 shutdown / flow planned'],
+  ['Wing',129,96,'Crank and fold joints','A Hall sensor could count a magnet passing once per crank revolution. Add a separate position switch at each folding joint to observe both sides. A pulse alone cannot prove the wings unfolded.','Planned · simulated rpm only'],
+  ['Power',210,185,'Power · close to the center','Use USB for the current prototype. For a later rig, log bus voltage and current with a calibrated shunt monitor. Choose the battery after measuring power, mass and lift.','Planned · simulated charge only']
+]
+function choose(i){
+  const [,,,title,desc,state]=parts[i]
+  $('partTitle').textContent=title;$('partText').textContent=desc;$('partStatus').textContent=state
+  for(const id of ['pins','parts'])Array.from($(id).children).forEach((b,j)=>{
+    b.classList.toggle('selected',i===j);b.setAttribute('aria-pressed',String(i===j))
+  })
+}
+parts.forEach(([label,x,y],i)=>{
+  for(const id of ['pins','parts']){
+    const b=document.createElement('button');b.onclick=()=>choose(i)
+    b.textContent=id==='pins'?i+1:(i+1)+' · '+label
+    if(id==='pins'){
+      b.style.left=x/3.6+'%';b.style.top=y/2.6+'%';b.setAttribute('aria-label',label)
+    }
+    $(id).append(b)
+  }
+})
+choose(0);switchTo('manual')
+</script></body></html>
