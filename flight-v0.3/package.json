@@ -1,0 +1,1 @@
+{"name":"moth-flight","version":"0.3.0","private":true,"scripts":{"build":"node src/build.cjs"},"dependencies":{"three":"0.170.0","esbuild":"0.28.2"}}
