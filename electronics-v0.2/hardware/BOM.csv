@@ -1,0 +1,9 @@
+Reference,Quantity,Component,Specification,Stage,Source
+U1,1,Seeed Studio XIAO ESP32S3 Sense,Use Sense expansion board for camera,Core,https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/
+U2,1,Adafruit 4438,LSM6DSOX accelerometer and gyro,Core,https://www.adafruit.com/product/4438
+U3 U4,2,Pololu 3415,VL53L1X regulated breakout,Optional pair,https://www.pololu.com/product/3415
+D1 D2,2,Kingbright APT2012LZGCK,0805 low-current green LED,Eye outputs,https://www.kingbrightusa.com/images/catalog/spec/apt2012lzgck.pdf
+R1 R2,2,Resistor,560 ohm 1 percent 0805 0.1 W,Eye outputs,
+W1,1,USB-C data cable,Native USB power and serial,Core,
+W2,1 set,Short insulated wires and breakout mounting materials,No pin headers in fitted volume study,Bench,
+W3,2,0805 prototyping adapters for LED and series resistor,Use off-body adapters first. Miniature eye boards are proposed only,Eye outputs,
